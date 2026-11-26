@@ -1,0 +1,37 @@
+FINAL REVIEW RESPONSE — REVISION 3, 26 NOVEMBER 2026
+
+Essential 1 — corrected after direct local file comparison. Claude output E23 is
+75,715 bytes / f4880425...; manuscript-supplied copy E18 is 75,565 / df1688fb....
+All 12 case records, ratings, evidence and preferences are identical; two top-level
+description fields differ. Both exact files are included. E18 is no longer called
+Claude's unchanged original. E25 records the author's label-edit explanation and
+the limits of the editing history. Model/session identity is attributed to the
+drafting session's self-report; the author sports history is separate from Claude's
+original reference to model training data.
+
+Essential 2 — added the drafting session's prior exposure to READ_FIRST and
+organizer instructions about issue selection and earlier scores. The purported
+non-access to other files is explicitly self-reported. The final review's own
+conflict of interest is disclosed.
+
+Essential 3 — removed claims of an existing deposit/released archive. A separate
+manifest did exist locally for revision 2, but was outside its source archive and
+not among the two files supplied to the reviewer. That did not establish a deposit.
+Revision 3 has a separately supplied local FILE_MANIFEST for the PDF and ZIP.
+There is no archive publication or DOI. Availability text describes prepared files.
+
+Essential 4 — changed the discussion to observed Q4 artifact differences; run,
+date, hardware and quantization effects were not separated. The model card does
+not imply evidence of suitability for either supervised or unsupervised end-user use.
+
+Optional — abstract now includes both hardware runs and explicitly describes the
+review as Claude-drafted and author-checked. The A40 headline rationale, E22
+cross-references, historical e6231c review hash, OpenAI Codex contribution and
+Claude manuscript review contribution are disclosed. Funding now names author-
+reported DigitalOcean/Azure hosting and domain benefits through GitHub student
+benefits, as in-kind support; values were not supplied. No new grant is implied.
+
+No new GPU/model experiments, website changes, emails, publication or DOI work.
+All original 43-case automated data and all 12-pair assessment cases are unchanged.
+The current live website's state and licence compliance were not audited here;
+no new licence permissions or university side-project approval are asserted.

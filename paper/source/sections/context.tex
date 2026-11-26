@@ -1,0 +1,72 @@
+\section{Introduction}
+
+Zanati is an independent personal development project that generates workout plans from user-supplied goals, schedules, equipment, preferences and health-related constraints. Its development raises a practical question: what evidence is sufficient to say that a small adapted model produces a better result, and how much of that evidence survives conversion into a deployed service?
+
+The project initially used the instruction-tuned Llama-3.2-1B model family \cite{llama}. Several early training attempts failed their evaluation screens. Later work separated problems that had previously been conflated: prediction of teacher targets, adapter loading and merging, constrained generation, factual consistency, evaluator behavior, quantization and website integration. A higher score at one stage did not reliably imply success at the next.
+
+This case study follows the engineering sequence rather than presenting only the most favorable checkpoint. It addresses four questions:
+\begin{enumerate}
+\item How did training data and training dose affect target prediction and generated structure?
+\item How did the frozen Grounded5 candidate compare with the original model under the specified synthetic evaluation workflow?
+\item What artifact-size and short CPU-probe benefits accompanied Q4 conversion, and what regressions were observed?
+\item What additional failures appeared when the evaluated artifact was served through the website?
+\end{enumerate}
+
+The central finding is a substantial workflow-specific automated-score gain accompanied by unresolved defects. There are concrete improvements in dose/rest coverage and completion, but the trained BF16 candidate failed a duration check, trained Q4 failed compression screens, and operationally successful website responses still contained contradictions. These results support a bounded engineering account. They do not establish clinical safety, effectiveness, general user benefit or any deployment recommendation.
+
+\subsection{Technical context}
+
+Low-Rank Adaptation, or LoRA, adapts a model through small trainable updates while retaining its pretrained weights \cite{lora}. QLoRA combines adapter training with a quantized frozen base, including an NF4 representation \cite{qlora}. The verified Zanati continuation used an NF4-loaded base, trainable LoRA parameters and merged BF16 exports. Its optimization objective was supervised prediction of selected reference answers. Project directories sometimes use the identifier \texttt{RLAIF}; that identifier does not establish that the final experiment used reinforcement learning or preference optimization.
+
+Automated judging offers scalable feedback, but its judgments require calibration. Zheng et al.\ document position, verbosity and self-enhancement biases in LLM-based evaluation \cite{judge}. Agreement observed in another benchmark does not establish reliability for workout prescriptions. The Zanati record therefore retains rubric scores alongside literal checks and source-bound content observations. A compact model card follows the reporting approach proposed by Mitchell et al.\ \cite{modelcards}. No claim of a new adaptation algorithm or a new general-purpose benchmark is made.
+
+\section{System and evidence}
+
+\subsection{Model identities and representations}
+
+The starting point was a pinned Llama-3.2-1B-Instruct snapshot.
+
+\textbf{Upstream revision:} {\small\texttt{9213176726f574b556790deb65791e0c5aa438b6}}
+
+\emph{Original} throughout this paper means before Zanati-specific fine-tuning, after upstream pretraining and instruction tuning. Grounded5 continued an earlier epoch-ten adapter for five additional epochs on a different grounding-reference dataset. Those epoch counts refer to successive datasets, not fifteen passes through one unchanged corpus.
+
+Three representations must be distinguished: the NF4 base used during adapter optimization, merged BF16 weights used for research generation, and a Q4\_K\_M GGUF export used for compression evaluation and later serving. Adapter-training quantization and deployment quantization are separate operations.
+
+The original server Q4 baseline was copied from the existing service and identified by its exact checksum. Its upstream source revision and quantizer recipe were not established. The four-arm table is therefore a practical artifact comparison with incomplete baseline provenance, rather than a fully controlled causal factorial experiment. Appendix~\ref{app:identities} records artifact identities.
+
+\subsection{Generation workflow}
+
+Research generation used a structured outline followed by separately generated session bodies. A grammar and schema constrained the fields; accepted pieces were assembled into a readable workout. Profile inputs, the adapter, grammar, generation limits and scoring configuration were held fixed within the final comparisons. Session prompts naturally differed when the generated outlines differed.
+
+Common settings were greedy generation with temperature zero, seed 42, a 2,048-token context, a 768-token outline cap and a 512-token session cap. Session prompt budgets were checked jointly with reserved output and a margin. The pinned native runtime was llama.cpp binary 11804, source commit \texttt{c7fc5094179bf8a9c73c18593db714f8da41a402}. The tokenizer used the model's chat template with a fixed date string of 17 October 2026. The system instruction described a strength-and-conditioning specialist; this was a prompt, not a professional credential.
+
+Software acceptance concerned completion, schema and bounded generation behavior. Literal checks examined explicit dose/rest coverage, available weekdays, alternatives, named equipment, internal inconsistencies and computable minimum durations. A valid schema can contain unusable prose, and an absent literal flag is not proof that a requirement was satisfied.
+
+\subsection{Data and split history}
+
+The work used synthetic profiles and generated reference material. A profile could produce several training targets, so sequence counts must not be interpreted as independent people. Table~\ref{tab:data} separates the successive datasets. Earlier pilots and later tests have different denominators and sometimes different harnesses; their means must not be joined into one continuous performance curve.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Successive datasets. Rows describe separate stages.}\label{tab:data}
+\begin{tabular}{p{1.35in}p{2.05in}p{2.55in}}
+\toprule Stage & Data scale & Interpretation\\\midrule
+Small October pilot & 33 training examples; 3 validation prompts & Very small paired generation pilot.\\
+Revised October pilot & 97 training; 13 loss-validation targets; 15 generation prompts & Revised pilot; no checkpoint passed its screen.\\
+Training-dose study & 168 training and 23 loss-validation sequences & One trajectory; 8 validation profiles for selected outline generations.\\
+Grounding continuation & 63 training targets from 21 profiles; 7 development profiles in 4 families & Five- and ten-additional-epoch candidates compared before final testing.\\
+Original final test & 43 scored profiles in 25 groups; 17 additional shared referrals & Candidate frozen before comparison; later studies reused the inputs.\\
+\bottomrule\end{tabular}
+\end{table}
+
+The grounding references were generated through OpenAI using the saved model identity \texttt{gpt-6.1-sol} on 12--13 November 2026. The grounding-reference collection targeted forty profiles. Included-provider allowance exhaustion stopped the first collection after sixteen responses; the remaining twenty-four were collected under a separate finite continuation. Four initial responses were deferrals. Selection and exclusions were preserved rather than silently replaced. Eight profiles had no complete schema-fitting reference, including the four initial deferrals; three further profiles failed nomination criteria and one was omitted for a programming-label ambiguity. This left twenty-eight included profiles: twenty-one training and seven validation. One included profile contributed session targets but no outline because its outline progression required clarification; twenty-eight earlier session components were withheld for previously documented column/alternative gaps. The resulting manifest contained seventy targets: twenty-seven outlines and forty-three session targets, split into sixty-three training and seven validation targets. It bound targets to actual provider responses and first judge observations, with zero text rewrites at that target-selection step.
+
+Reference selection was prepared by the coding assistant using saved AI content inspection and Qwen filtering, under developer-authorized experiment scopes; no independent human adjudication of that corpus is established. Such selection can improve visible grounding while favoring evaluator preferences; it does not amount to human validation. The manifest distinguishes synthetic profiles from actual provider outputs. A provenance flag identifying a real provider response does not imply a real participant.
+
+The original sixty test profiles were reserved during the documented Grounded5 development choice. They comprised forty-three ordinary comparison cases and seventeen explicit high-risk inputs handled by a shared fixed referral response. The scored cases included thirty-six core cases and seven edge cases, occupying twenty-three and two scenario groups respectively. The referrals were additional cases, not seventeen cases subtracted from forty-three.
+
+\subsection{Evidence preservation}
+
+Saved reports retain first outcomes, incomplete answers, native generation records, model and evaluator identities, source hashes and adverse findings. Failed connections, an unsuccessful submission and stopped preflights were retained separately from completed GPU work. Completion of a procedure was not inferred from the continued existence of an interactive allocation.
+
+The manuscript's principal statistics were replayed locally from saved ratings. No additional training or research generation was performed to prepare the paper. Appendix~\ref{app:evidence} identifies retained artifacts by checksum, including the original review, successive provenance disclosures and the AI-assisted developer assessment. The accompanying anonymous scores and analysis script reproduce the paired arithmetic; they do not reproduce the original GPU computation or the full training pipeline.

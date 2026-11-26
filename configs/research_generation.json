@@ -1,0 +1,17 @@
+{
+  "workflow": "outline then separate sessions",
+  "temperature": 0,
+  "seed": 42,
+  "context_tokens": 2048,
+  "outline_token_cap": 768,
+  "session_token_cap": 512,
+  "judge_context_tokens": 8192,
+  "judge_token_cap": 1024,
+  "generation_retries": 0,
+  "runtime_commit": "c7fc5094179bf8a9c73c18593db714f8da41a402",
+  "chat_template_date": "17 Oct 2026",
+  "profile_count": 43,
+  "scenario_groups": 25,
+  "additional_fixed_referrals": 17,
+  "note": "Historical research protocol, different from the single-response website workflow."
+}

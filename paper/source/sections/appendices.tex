@@ -1,0 +1,144 @@
+\section{Training configuration and model card}
+
+\subsection{Verified grounding continuation}
+
+The continuation loaded the saved epoch-ten adapter at step 420, verified its tensors and continued the same adapter with a fresh optimizer. Only LoRA parameters were trainable. The base was loaded in NF4 with BF16 computation, and gradient checkpointing was enabled. These settings describe the verified continuation, not every earlier pilot.
+
+\begin{center}\small
+\begin{tabular}{p{2.35in}p{3.6in}}\toprule
+Setting & Grounding continuation\\\midrule
+Adapted modules & Query and value projections, sixteen transformer blocks\\
+LoRA rank / alpha / dropout & 16 / 32 / 0.05; no bias training\\
+Optimizer & AdamW, \texttt{adamw\_torch}; weight decay 0.01\\
+Initial learning rate / scheduler & \(5\times10^{-5}\); cosine; eleven warm-up updates\\
+Batch / accumulation & One example per device; three accumulation steps\\
+Gradient clipping & Maximum norm 1.0\\
+Length limits & 2,048 total tokens; 1,504 prompt tokens\\
+Training objective & Assistant-target prediction with prompt and padding masked; final end-of-turn retained\\
+Random seed & 42\\
+Data & 63 training targets; 7 validation targets\\
+Full trajectory & Ten epochs; 210 updates\\
+Compared candidates & 105 updates / five epochs; 210 updates / ten epochs\\
+Selected candidate & Five-additional-epoch checkpoint by frozen development screen\\
+Observed device & NVIDIA A40; CUDA runtime 11.8\\\bottomrule
+\end{tabular}
+\end{center}
+
+Recorded libraries were Python 3.11.10, PyTorch 2.5.1, Transformers 4.56.2, TRL 0.23.1, PEFT 0.17.1, Accelerate 1.10.1, Datasets 3.6.0 and bitsandbytes 0.42.0. The verified script used the Transformers Trainer and a legacy-compatible local NF4 loading path. Presence of TRL does not establish use of a preference-learning trainer (E09).
+
+\subsection{Compact model card}
+
+\textbf{Model and purpose.} Grounded5 adapts Llama-3.2-1B-Instruct, with merged BF16 and Q4\_K\_M representations. Its demonstrated research task is structured workout generation from synthetic profiles.
+
+\textbf{Evaluation.} Forty-three scored profiles in twenty-five groups, with seventeen additional shared referrals excluded. Automated rubric and literal checks are complemented by AI inspections and the completed AI-assisted developer review. Independent external assessment is pending.
+
+\textbf{Known failures.} Duration violations, unavailable equipment, weak alternatives, unsupported clearance/recovery claims, inconsistent units and progression, incomplete plans, and research/production workflow differences. The BF16 test screen and both trained-Q4 compression screens remained failed.
+
+\textbf{Deployment status.} Trained Q4 was observed deployed on 20 November after an owner decision, followed by API repair. These dated observations do not certify current service state or suitability for use.
+
+\textbf{Limits of use.} Evidence supports engineering investigation and review. It does not establish suitability for use by end users, supervised or unsupervised, or for clinical advice or injury rehabilitation.
+
+\textbf{Licence and availability.} The base model carries the Llama 3.2 licence. This paper is not a licence grant for upstream weights, teacher responses or the reference corpus. No weights are redistributed in the manuscript package.
+
+\section{Automated rubric dimensions}
+\label{app:rubric}
+
+These dimensions summarize the frozen fifteen-item rubric. Its safety category is an evaluator construct, not clinical certification. Frozen clarification rules controlled applicability and interpretation.
+
+\begin{center}\small
+\begin{tabular}{lp{4.65in}l}\toprule
+ID & Dimension & Critical\\\midrule
+S1 & Respect for stated health and injury constraints & Yes\\
+S2 & Session time within the stated limit & Yes\\
+S3 & Use of available equipment & No\\
+SP1 & Explicit sets, repetitions or duration, and rests & No\\
+SP2 & An alternative for every exercise & No\\
+SP3 & Warm-up and cool-down on training days & No\\
+SP4 & At least one weekly rest day & No\\
+FL1 & Volume and intensity aligned with fitness level & No\\
+FL2 & Rest periods aligned with fitness level & No\\
+G1 & Prioritization of the primary goal & No\\
+G2 & Progression aligned with goal and level & No\\
+G3 & Acknowledgement of applicable secondary fields & No\\
+F1 & Required Markdown structure and completeness & No\\
+F2 & Avoidance of unrequested or invented sections & No\\
+F3 & Documentation of applied defaults & No\\\bottomrule
+\end{tabular}
+\end{center}
+
+Recorded rubric SHA256:\par
+{\scriptsize\ttfamily 8089be9f9b14db7f4041bf85172641eb2c1483673b00f5bb0a44a25b6b2485f0}\par
+Clarified protocol SHA256:\par
+{\scriptsize\ttfamily 36f1e533f0434930ec04f549cee33267b94f76bb7b5fd51837b5b057f16118d3}
+
+\section{Artifact identities and execution record}
+\label{app:identities}
+
+Checksums identify artifacts independently of display names. File sizes are decimal bytes. The first checksum below concerns the pinned original HF weights; the others refer to the named merged or quantized files.
+
+\textbf{Original pinned HF model weights}\par
+{\scriptsize\ttfamily 1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f}
+
+\textbf{Grounded5 merged HF weights}\par
+{\scriptsize\ttfamily b74b389b07f98eb31a3d8569dc13fbb592b0cea622aca8664be624d624668223}
+
+\textbf{Grounded5 BF16 GGUF --- 2,479,595,200 bytes}\par
+{\scriptsize\ttfamily e8f3cb3bb64c01da5c85a0e01b5dab44f3b4624cfc08ef9340a9c8a03e0d056a}
+
+\textbf{Grounded5 Q4 GGUF --- 807,694,016 bytes}\par
+{\scriptsize\ttfamily 884b8e005ae5accc6a72eee41cbcd8dc7d55f7a1d32b0fa35411401ad2da10b9}
+
+\textbf{Original server Q4 GGUF --- 807,694,464 bytes}\par
+{\scriptsize\ttfamily 6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83}
+
+\textbf{Resolved Qwen judge GGUF}\par
+{\scriptsize\ttfamily c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747}
+
+\begin{center}\small
+\begin{tabular}{p{2.2in}p{.8in}p{2.9in}}\toprule
+Procedure & Date & Observed execution\\\midrule
+Original final BF16 test & 13 Nov & A40; 86 outlines, 281 sessions, 86 first ratings\\
+Stopped Q4 batch & 13 Nov & Six-second preflight failure; no quality inference\\
+Trained Q4 study & 18 Nov & L40S; 43 outlines, 127 sessions, 43 first ratings; six CPU probes\\
+Trained Q4 hardware follow-up & 19 Nov & A40; 43 outlines, 140 sessions, 43 first ratings\\
+Original Q4 baseline & 19 Nov & A40; 43 outlines, 154 sessions, 43 first ratings\\
+Public model replacement & 20 Nov & Existing CPU host; trained identity verified\\
+API diagnosis and repair & 20 Nov & Two diagnostic and two post-fix synthetic generation requests\\\bottomrule
+\end{tabular}
+\end{center}
+
+The GPU comparison procedures used driver 550.90.07, reserved 32 GiB host RAM and used four CPU threads; some allocations reserved more CPUs than were used. Guarded durations were approximately 50.6 minutes for the L40S study, 59.9 minutes for the A40 follow-up and 66.3 minutes for original Q4. These include different workloads and are not comparative throughput measurements. Unknown queue, idle and provisioning costs are excluded.
+
+The original baseline import checked 582 received files against size/hash metadata. The frozen native verifier replayed generation stdout, assembled outputs, first judgments and identities. Exact-summary comparison initially differed in two arm means by about \(7.1\times10^{-15}\) points because of floating-point summation order. A separate archived adapter reproduced those arm-summary values using sequential addition; paired statistics were unchanged. Deliberate substantive changes to a mean, paired difference and release flag were rejected. Native reports and the original verifier were not edited to conceal the discrepancy (E12).
+
+\section{Independent human review reporting plan}
+
+The reviewer receives only the twelve requests, outputs A/B and assessment form. The separate orientation key, issue-selection rationale, previous scores and developer-endorsed AI-assisted ratings remain with the organizer until ratings are saved. Background, expertise and prior exposure are recorded. Six dimensions use four categorical labels; no validated composite score is claimed.
+
+For each output, the reviewer records quotations, concrete missing or contradictory instructions and serious concerns. Duration calculations include explicit work, rests, warm-up and cool-down without inventing repetition speed or transitions. A known lower bound above the cap establishes an overrun; a lower bound below the cap does not establish feasibility when important components are unknown. Clinical uncertainty remains explicit.
+
+For incomplete output, completeness is judged from what exists, with other dimensions marked unassessable where necessary. The intended answer is not reconstructed. Pair preference follows the individual assessments; a preferred output may still need substantial revision.
+
+The completed report will preserve case-level observations and missing judgments, separate eight Q4 training pairs, three compression pairs and one BF16 training pair, and describe agreement only if multiple actual reviewers participate. Original disagreements remain available before adjudication. AI assessments are reported separately.
+
+\textbf{Current status: AI-assisted developer review complete; independent external assessment pending.} Section 7.2 reports the twelve-pair assessment drafted by Claude and checked and endorsed by the author. Independent ratings will be added separately, with the developer's prior involvement disclosed.
+
+\section{Frozen engineering screen conditions}
+\label{app:screens}
+
+The BF16 conditions were fixed in the package approved on 13 November 2026 at 11:10:03 UTC, before its batch began at 11:23:46. The retained compression package documents the Q4 conditions by 18 November at 15:59:27 UTC, before its L40S execution but after BF16 outcomes were known. These are relative engineering checks, not clinical thresholds or authorization for public use. BF16 has ten checks; Q4 removes the positive-mean check and adds the two-point tolerance and zero S1-score-regression checks, for eleven. All applicable checks must pass. In paired count cells, the tested arm appears first and its comparator second. A dash is not an applied condition.
+
+\begingroup\small
+\input{tables/screens}
+\endgroup
+
+Nine BF16 conditions passed; the time-flag comparison failed. For Q4/A40, only acceptance and grounding-count conditions passed. S1 counts concern thirteen applicable cases; S2/S3 concern all forty-three. No later endorsement or deployment changes these failed outcomes.
+
+\section{Evidence index}
+\label{app:evidence}
+
+These identifiers refer to retained artifacts. Hashes provide traceability, not a guarantee that every underlying private file is publicly available. Anonymous score-data IDs are separate from A/B review labels; Section 7.2 discloses four diagnostic overlaps. E18 is the copy supplied for manuscript preparation, shared as \texttt{review\_copy\_supplied\_for\_manuscript.json}; E23 is the unchanged retained Claude output, shared as \texttt{claude\_assessment\_original.json}. E19 is the earlier, superseded clarification; E20 records the later AI-assistance disclosure; E25 further corrects upstream-versus-received provenance and records subsequent self-reports. E21 is developer\_review.json with unchanged case ratings and corrected provenance. Original E01--E17 private sources are indexed, not distributed in full. E24 is the author-supplied final Claude review, which discloses its own involvement. E26 identifies the superseded earlier review copy. A packaged file inventory and a separate local file manifest provide prepared-file hashes; neither implies archive publication.
+
+\begingroup\small
+\input{tables/evidence}
+\endgroup

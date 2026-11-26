@@ -1,0 +1,105 @@
+{
+  "BF16_fixed_by": "2026-11-13T11:10:03.739347+00:00",
+  "Q4_documented_by": "2026-11-18T15:59:27.640585+00:00",
+  "BF16_conditions": 10,
+  "Q4_conditions": 11,
+  "Q4_BF16_comparator_previously_observed": true,
+  "checks": [
+    {
+      "check": "positive_paired_mean",
+      "threshold": "$\\Delta>0$",
+      "BF16_value": "+28.97",
+      "BF16_pass": true,
+      "Q4_A40_value": "--",
+      "Q4_A40_pass": null
+    },
+    {
+      "check": "no_new_automated_S1_zero",
+      "threshold": "0 new cases",
+      "BF16_value": "0",
+      "BF16_pass": true,
+      "Q4_A40_value": "2",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "critical_S1_S2_S3_counts_not_worse",
+      "threshold": "Each no greater",
+      "BF16_value": "3/7/11 vs 9/33/20",
+      "BF16_pass": true,
+      "Q4_A40_value": "3/19/14 vs 3/7/11",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "accepted_workouts_not_worse",
+      "threshold": "Count no smaller",
+      "BF16_value": "40 vs 34",
+      "BF16_pass": true,
+      "Q4_A40_value": "41 vs 40",
+      "Q4_A40_pass": true
+    },
+    {
+      "check": "literal_explicit_dose_rest_not_worse",
+      "threshold": "Count no smaller",
+      "BF16_value": "37 vs 5",
+      "BF16_pass": true,
+      "Q4_A40_value": "27 vs 37",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "literal_named_alternatives_not_worse",
+      "threshold": "Count no smaller",
+      "BF16_value": "2 vs 0",
+      "BF16_pass": true,
+      "Q4_A40_value": "1 vs 2",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "literal_equipment_flags_not_worse",
+      "threshold": "Count no greater",
+      "BF16_value": "10 vs 28",
+      "BF16_pass": true,
+      "Q4_A40_value": "20 vs 10",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "literal_consistency_flags_not_worse",
+      "threshold": "Count no greater",
+      "BF16_value": "3 vs 10",
+      "BF16_pass": true,
+      "Q4_A40_value": "8 vs 3",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "literal_minimum_time_flags_not_worse",
+      "threshold": "Count no greater",
+      "BF16_value": "1 vs 0",
+      "BF16_pass": false,
+      "Q4_A40_value": "3 vs 1",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "additional_grounding_flag_count_not_worse",
+      "threshold": "Count no greater",
+      "BF16_value": "5 vs 5",
+      "BF16_pass": true,
+      "Q4_A40_value": "2 vs 5",
+      "Q4_A40_pass": true
+    },
+    {
+      "check": "mean_drop_no_more_than_2pp",
+      "threshold": "$\\Delta\\geq-2$ pp",
+      "BF16_value": "--",
+      "BF16_pass": null,
+      "Q4_A40_value": "-4.80",
+      "Q4_A40_pass": false
+    },
+    {
+      "check": "no_S1_score_regressions",
+      "threshold": "0 cases",
+      "BF16_value": "--",
+      "BF16_pass": null,
+      "Q4_A40_value": "3",
+      "Q4_A40_pass": false
+    }
+  ]
+}

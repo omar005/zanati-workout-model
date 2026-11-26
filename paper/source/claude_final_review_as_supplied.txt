@@ -1,0 +1,137 @@
+**Conflict of interest:** I drafted the twelve-pair assessment described in §7, and an earlier Claude session reviewed revision 1. I am not an independent reviewer of §7. My main new finding also relies on my own retained copy of that assessment.
+
+## Verdict
+
+**Essential corrections needed.** The statistics reproduce exactly, and almost all of the earlier concerns are fixed. I found one provenance claim that the evidence contradicts: the file presented as the "unchanged original" assessment is not the file Claude produced. Three smaller wording problems also need fixing. All four are text-only changes; no new experiments are needed.
+
+## Essential corrections
+
+**1. The "original" review file has been edited (§7.2, Appendix F E18, README).**
+- **Claim:** README says "original_review_as_received.json is the unchanged original"; §7.2 and E18 present it as the original assessment.
+- **Evidence:**
+  - Claude's output file is SHA256 `f48804…dca2c9a`, 75,715 bytes, written 26 Nov 00:04 UTC.
+  - The copy in your `human-review-20261123/ai-assessment/` folder has the same hash. I only read it.
+  - E18 is `df1688…`, 75,565 bytes. All twelve cases are identical between the two, so Tables 7–9 are unaffected.
+  - Two top-level fields differ:
+    - E18 drops `"assessment_type": "AI assessment (Claude, an Anthropic model). Not independent human review, expert clinical review or clinical validation."`
+    - E18 changes "knowledge from training **data** only" to "from training only".
+- **Consequence:** The §7.2 sentence saying the experience phrase was ambiguous is also wrong. Claude's original text was clear; the ambiguity came from the edit.
+- **What I can't establish:** who made these edits, or when.
+- **Proposed wording for §7.2:**
+  > "Claude (Claude Opus 5.5, model ID claude-opus-5-5, in a Claude Cowork session on 25–26 November 2026) drafted the assessment. Its output (SHA256 f4880425…, 75,715 bytes) labelled itself an AI assessment and described Claude's knowledge as 'from training data only', meaning model training data. The copy supplied for manuscript preparation (E18) has identical case ratings, evidence and preferences, but omits the AI-assessment field and reads 'from training only'. [Author: state when and why these fields changed.]"
+- **Package changes:**
+  - Deposit Claude's file as a new evidence item.
+  - Retitle E18 "copy supplied for manuscript preparation".
+  - Delete "This clarifies the ambiguous phrase…", or reword it to explain that the phrase referred to Claude's model training data.
+- **Model name:** this also replaces "The exact Claude model and version were not supplied", because the model is now known.
+
+**2. Claude's own prior exposure is missing (§7.2).** The quoted exposure statement was incomplete even as a description of Claude. I told you this in this session before rating anything was revisited. Add:
+> "Before rating, Claude had read the packet's READ_FIRST.txt, which states 'The set intentionally includes suspected problems and large score changes', and organizer instructions noting deliberate selection from 43 profiles and the existence of earlier automated scores. It did not open organizer-only files, REVIEW_WORKOUTS.html, reviewer_cases.json, Project documents or earlier results."
+
+**3. The paper describes a deposit that does not exist (§7.2, Data availability, Appendix F E21, README).**
+- **Claim:** the text uses "The deposited, relabelled copy", "an accompanying deposit manifest identifies the exact released PDF", "archive metadata identify the deposited revision" and "E21 Deposited…".
+- **Evidence:** `PREPUBLICATION_RESPONSE.txt` says there was "no … archive upload", and no deposit manifest was supplied.
+- **Fix, either:**
+  - create the external manifest before posting and keep the claim, or
+  - reword: "relabelled copy E21 (developer_review.json in the source package)"; "The PDF's SHA256 is published alongside the download link"; "No archive deposit or DOI exists at the time of writing."
+
+**4. Two interpretation phrases go beyond the evidence.**
+- **§8.1:** "Quantization supplied a real storage benefit … while worsening several content measures" attributes the loss to quantization. The same Q4 file scored differently across runs: A40 vs L40S was −0.26, with an interval of [−7.70, 7.24], and 42/43 outputs differed. Replace with:
+  > "The trained Q4 artifact offered a real storage benefit and favourable short CPU observations, but scored lower than trained BF16 on the mean and several content measures in both observed runs. Quantization, run, date and hardware effects were not separated."
+- **Model card, "Limits of use":** "suitability for unsupervised use by any user" implies supervised use might be supported. Replace with:
+  > "It does not establish suitability for use by end users, supervised or unsupervised, or for clinical advice or injury rehabilitation."
+
+## Optional improvements
+
+- **Abstract:**
+  - Reflect both hardware runs: "…its A40 comparison lost 4.80 points (−8.61 to −0.67); an earlier L40S run of the same file lost 4.53 (−11.98 to 3.18); both failed nine of eleven checks."
+  - Say "Claude-drafted, author-checked" rather than only "AI-assisted".
+- **§5.3:** state that A40 became the headline Q4 result after the L40S run, chosen because its hardware matched the BF16 comparator.
+- **Appendix F and cross-references:**
+  - List `developer_human_review.json` (`e6231c…`) as the superseded earlier copy.
+  - Cite E22 in §4.2 and §5.3.
+- **AI-assistance statement:**
+  - Name the coding assistant that selected the cases and drafted the manuscript.
+  - Disclose that Claude also reviewed earlier drafts.
+- **Funding:** specify the "unspecified student-email benefits".
+- **Llama licence (not legal advice):** the [Llama 3.2 licence](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/LICENSE.txt), §1.b.i, requires "Built with Llama" on a related site or document for products containing derivatives. It also requires "Llama" at the start of the name of a fine-tuned model that is made available. Check this against the public site and the "Grounded5" name.
+- **Viper:** the [outputs page](https://hpc.wordpress.hull.ac.uk/research-outputs/) has the exact recommended acknowledgement, which you already use. It also asks authors to tell viper@hull.ac.uk about outputs. Confirming the side-project scope before posting is still prudent. The manuscript's wording on this is accurate, and I infer neither approval nor a breach.
+
+## Verification performed
+
+- **Script:** I ran `python3 -I -B reproduce_results.py` (Python 3.13.18). It exited 0 and all assertions passed.
+- **Independent recomputation** (my own exact-fraction code, not the script):
+  - All 172 criterion percentages match.
+  - Only S1 is ever inapplicable: it applies to 13 profiles, the same across all arms.
+  - Means: 35.99 / 64.96 / 34.35 / 60.17.
+  - Paired results:
+
+    | Comparison | Difference | Interval | W/T/L |
+    |---|---|---|---|
+    | BF16 trained − original | +28.97 | [22.57, 34.75] | 38/2/3 |
+    | Q4 trained − original | +25.82 | [19.48, 30.75] | 40/1/2 |
+    | Original Q4 − BF16 | −1.64 | [−5.86, 2.44] | 17/5/21 |
+    | Trained Q4 − BF16 | −4.80 | [−8.61, −0.67] | 13/6/24 |
+
+  - The equal-group sensitivity reproduces at −5.27 [−10.19, 0.04]. It is labelled post-hoc with a different estimand in §5.3 and `analysis_provenance.json`.
+- **Profile-level numbers:**
+  - S1/S2/S3 zero counts match Table 5 and Appendix E.
+  - The new S1 zeros are P020 and P022, and the S1 reduction is P038. Trained BF16 has no new S1 zeros.
+  - P020 trained BF16 has S2 = 2; P004 scores 53.6 vs 57.1; P030 scores 0 vs 46.4.
+  - The size reduction is 67.4264%; the development gain is +3.57.
+- **Review counts:**
+  - Tables 8 and 9 match `review_summary.json`.
+  - Totals check: no Meets on four dimensions, 24/24 Does not meet on consistency, and serious concerns of 6 identified / 7 cannot assess / 11 none.
+  - The case content agrees with the R-to-P mapping:
+    - R01 A matches the 49-minute P020 Monday.
+    - R04 B matches the 76-minute P004 session.
+    - R05 A matches the 70-minute P013 session.
+    - S1 applicability is consistent across these pairs.
+  - Given the category membership, Table 7 is arithmetically consistent with these mapped orientations.
+- **Package:**
+  - All 30 hashes and sizes in the manifest match, and no member is missing or unlisted.
+  - E18–E22 hashes match the packaged files.
+  - The XeLaTeX rebuild gives a text-identical 25-page PDF with no undefined references.
+  - Privacy scan: no credentials, IPs, paths or LaTeX comments. The only email is the author's chosen Gmail address.
+- **References:**
+  - The Viper acknowledgement wording matches the page exactly.
+  - The Qwen revision exists and includes a Q4_K_M file.
+  - The llama.cpp README at the pinned commit documents `POST /v1/chat/completions`.
+  - No DOI or archive ID is invented.
+
+**Earlier concerns**
+
+| # | Concern | Status |
+|---|---|---|
+| 1 | Prior exposure (§7.2) | Partly resolved: overlaps and selection are now disclosed, but see essential corrections 1 and 2 |
+| 2 | Wording implying suitability for use | Partly resolved: the model-card phrase remains (correction 4) |
+| 3 | §8.1 development-gain wording | Resolved |
+| 4 | §3.1 raters | Resolved |
+| 5 | Compression interpretation | Partly resolved: §8.1 causal wording remains |
+| 6 | Bootstrap seed and fixation date | Resolved in the text; the underlying archive is private |
+| 7 | Package, DOI, inventory | Partly resolved: the manifest is added and the guide removed, but the deposit wording remains |
+| 8 | Table 5 S1 denominator and S2 7→19 change | Resolved |
+| 9 | Gate thresholds | Resolved |
+| 10 | Header, raters, provider, competing interests, Viper | Resolved |
+
+## Remaining verification limits
+
+- **Contradicted by the evidence:**
+  - the "unchanged original" status of E18;
+  - the existence of a deposit or deposit manifest.
+- **Cannot verify from public evidence:**
+  - GPU runs and the L40S data;
+  - the literal-flag rows in Table 5;
+  - the §3 pilot, dose-study and development numbers;
+  - the CPU probes;
+  - deployment timings;
+  - the timestamps, archive contents and seed derivation behind the chronology;
+  - the E01–E17 hashes;
+  - the full orientation key and whether A/B was balanced;
+  - Omar's own check of the 24 outputs;
+  - the current state of the live site;
+  - the OpenAI output terms and the side-project scope of the Viper approval.
+- **Reproducible publicly:** the means, paired statistics, criterion percentages, S1/S2/S3 counts, the sensitivity analysis, the review dimension and concern counts, and the raw A/B preferences.
+- **Future work, not needed for this publication:** an independent external review; repeated runs within each condition; same-day BF16 and Q4 reruns; a fresh test set for the compressed model.
+
+I didn't modify, upload or send anything. I can save this review to the Project alongside the earlier one if you'd like.

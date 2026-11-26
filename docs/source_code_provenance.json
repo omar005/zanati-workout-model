@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-26",
+  "files": [
+    {
+      "path": "paper/ZANATI_CASE_STUDY_PREPUBLICATION_R3_20261126.pdf",
+      "origin": "Verified manuscript revision 3, 26 November 2026",
+      "sha256": "add65970e8a9c1f7d18662a0cfdbb49f753e0fb861ed6a4b6cf604c51f28d548",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "paper/ZANATI_CASE_STUDY_PREPUBLICATION_R3_SOURCE_20261126.zip",
+      "origin": "Verified manuscript revision 3, 26 November 2026",
+      "sha256": "4cc4ec48115db72c6c2f65f649f7bd32586ab5e9bb78807667d0254b39df2b19",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "paper/FILE_MANIFEST_20261126.json",
+      "origin": "Verified manuscript revision 3, 26 November 2026",
+      "sha256": "9954f08577a2d8f3572f6cca997eb4a27902db9b190c6ad01da563912eadc983",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/workout_eval_checks_20261112.py",
+      "origin": "Frozen comparison package, November 2026",
+      "sha256": "2ad144358be3d412dcf24e7b724b47047d8cfd9015e197f9a65a308f8ef161fd",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/workout_decoding_format_20261109.py",
+      "origin": "Frozen comparison package, November 2026",
+      "sha256": "b9a5b5f9fd14cdaab3dba556ed5e0b5f19d51fcf575d2b8c7bb3f260518b38a8",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/complete_workout_format.py",
+      "origin": "Frozen comparison package, November 2026",
+      "sha256": "50049245bafdd917072eb75cc3ce93b0ef0510af0b3bc7ede06e12df0f7c6a49",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/session_workout_format.py",
+      "origin": "Frozen comparison package, November 2026",
+      "sha256": "ce4284032f9a762771d1d59518e41f8a943bb07b9aeace68ad06154816f936a8",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/workout_retest_format_20261109.py",
+      "origin": "Frozen comparison package, November 2026",
+      "sha256": "36a285a6a2c1ac43a58260e7f03ca9afdff30c4930892c05606d71e421266a56",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/evaluation/rubric.py",
+      "origin": "Frozen fifteen-criterion rubric",
+      "sha256": "b9a17c19aefd82580bb89ba13d7ad655e02cba717439a309514387718a1413ca",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/grounding_trial_train_20261113.py",
+      "origin": "Original grounding-continuation package, 13 November 2026",
+      "sha256": "47c824763730e540cf44d223c2ac95aaf1df983069f14f71e8b9b2f1144beb2a",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/grounding_trial_common_20261113.py",
+      "origin": "Original grounding-continuation package, 13 November 2026",
+      "sha256": "9f570726f4bbe9396472ef0a6dc7979985fb7e89d9b73b733840f9c985a2aafa",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/source/utils/io.py",
+      "origin": "Original grounding-continuation training library",
+      "sha256": "6de26537daf784859a99bbf4727059581d167a6a5f7ee1e525d67d5cb2856dd4",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/source/utils/model_loading.py",
+      "origin": "Original grounding-continuation training library",
+      "sha256": "29b9c100c742e8e624d2636450a421a73b09829ec8c771a16598dea0ddbccf09",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/source/utils/tokenisation.py",
+      "origin": "Original grounding-continuation training library",
+      "sha256": "566b25314f11452729b22ec13213ce8e517cf2b7353fbdda8af9784b0c4aa53f",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/training/historical/source/stage5_sft/train_sft.py",
+      "origin": "Original grounding-continuation training library",
+      "sha256": "7f100d144a5451e3cf9076ad58e63e35b1189d8461a275411487d4e98e930488",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/measure_process_usage.py",
+      "origin": "Linux wait4 measurement helper used for the CPU probes",
+      "sha256": "cdea5cfe69a1ccf56d4b6162673e5bc13d614057d94749a1dcc6b1fa9439d781",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "serving/trained-q4-chat.cjs",
+      "origin": "Saved native-chat integration repair and six mocked tests, 20 November 2026",
+      "sha256": "a2c68bf2bee52554c09777b7a05c7ca67f7d0cfa7b0f65d35b86f60acc7511e9",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "serving/test-chat-integration.cjs",
+      "origin": "Saved native-chat integration repair and six mocked tests, 20 November 2026",
+      "sha256": "352f215a3ca3ff1a3d8b5c9d5417e4509f1bc67d0fea1de735dcaf941c32d89b",
+      "byte_identical_to_saved_source": true
+    },
+    {
+      "path": "research/quantization/gguf_metadata.py",
+      "origin": "Bounded GGUF reader retained in the frozen comparison package",
+      "sha256": "f4217057d9cb461eea3218a245eeb2331ac5244b2feea9254bc079aa66068cc0",
+      "byte_identical_to_saved_source": true
+    }
+  ],
+  "scope": "Explicitly selected research/serving source; no launch credentials, private submission packages, weights or teacher corpus."
+}

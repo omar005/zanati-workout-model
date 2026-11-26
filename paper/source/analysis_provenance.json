@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-26",
+  "original_BF16_protocol": {
+    "readiness_utc": "2026-11-13T10:18:22.012847+00:00",
+    "approval_utc": "2026-11-13T11:10:03.739347+00:00",
+    "batch_start_utc": "2026-11-13T11:23:46+00:00",
+    "archive_sha256": "645eeed7a88059a7aa30abe654a291591be8ba43af5616905b1424b29dc57502",
+    "packet_sha256": "f3f55bdfd9d72f4c55600279d1989055b2e449c4cf84aca64f2b72be9684509e",
+    "protocol_sha256": "961e0db3c97e2338eeaf8a1602086fdbde107973e00d93d9702188ede20caebb",
+    "seed_derivation": "20261113 + 9 = 20261122; numeric value is not an analysis date"
+  },
+  "development_selection_record_utc": "2026-11-13T02:18:03.618297+00:00",
+  "Q4_screen_documented_before_L40S_run": "2026-11-18T15:59:27.640585+00:00; BF16 outcomes already known",
+  "post_hoc_group_equal_sensitivity": {
+    "analysis_date": "2026-11-26",
+    "post_hoc": true,
+    "estimand": "equal weight to each of 25 group mean differences",
+    "delta_pp": -5.274266666666667,
+    "interval_pp": [
+      -10.186666666666667,
+      0.04080000000000069
+    ],
+    "bootstrap_seed": 20261122,
+    "draws": 2000
+  },
+  "generation_variability_measured": false,
+  "run_level_confidence_intervals_available": false
+}

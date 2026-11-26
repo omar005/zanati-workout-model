@@ -1,0 +1,15 @@
+\begin{longtable}{p{1.12in}p{1.02in}p{1.83in}p{1.83in}}\toprule
+Check & Threshold & BF16 trained vs original & Q4 A40 vs trained BF16\\\midrule\endhead
+Positive paired mean & $\Delta>0$ & +28.97; pass & --\\
+New S1 zeros & 0 new cases & 0; pass & 2; fail\\
+S1/S2/S3 zero counts & Each no greater & 3/7/11 vs 9/33/20; pass & 3/19/14 vs 3/7/11; fail\\
+Accepted workouts & Count no smaller & 40 vs 34; pass & 41 vs 40; pass\\
+Explicit dose/rest & Count no smaller & 37 vs 5; pass & 27 vs 37; fail\\
+Named alternatives & Count no smaller & 2 vs 0; pass & 1 vs 2; fail\\
+Equipment flags & Count no greater & 10 vs 28; pass & 20 vs 10; fail\\
+Consistency flags & Count no greater & 3 vs 10; pass & 8 vs 3; fail\\
+Minimum-time flags & Count no greater & 1 vs 0; fail & 3 vs 1; fail\\
+Grounding flags & Count no greater & 5 vs 5; pass & 2 vs 5; pass\\
+Mean drop tolerance & $\Delta\geq-2$ pp & -- & -4.80; fail\\
+Any S1-score reduction & 0 cases & -- & 3; fail\\
+\bottomrule\end{longtable}

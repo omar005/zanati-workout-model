@@ -1,0 +1,19 @@
+{
+  "revision": "pre-publication-r3",
+  "date": "2026-11-26",
+  "publication_status": "not_published",
+  "doi": null,
+  "scope": "Exact prepared PDF and source ZIP; excludes this manifest itself.",
+  "files": [
+    {
+      "file": "ZANATI_CASE_STUDY_PREPUBLICATION_R3_20261126.pdf",
+      "sha256": "add65970e8a9c1f7d18662a0cfdbb49f753e0fb861ed6a4b6cf604c51f28d548",
+      "bytes": 136270
+    },
+    {
+      "file": "ZANATI_CASE_STUDY_PREPUBLICATION_R3_SOURCE_20261126.zip",
+      "sha256": "4cc4ec48115db72c6c2f65f649f7bd32586ab5e9bb78807667d0254b39df2b19",
+      "bytes": 139992
+    }
+  ]
+}
