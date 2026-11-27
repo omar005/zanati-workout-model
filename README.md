@@ -8,6 +8,10 @@ and repairing a real prompt-format integration failure.
 This repository makes the evidence and the useful implementation pieces inspectable.
 It is a portfolio research project, not a validated exercise service or clinical system.
 
+**[Try the workout replay](https://omar005.github.io/zanati-workout-model/).**
+Compare saved model outputs, inspect the checks that flag them, and
+simulate the app's response to a flagged plan.
+
 ## Results at a glance
 
 | Artifact | Mean automated rubric score |
