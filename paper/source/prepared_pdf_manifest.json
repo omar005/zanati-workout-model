@@ -1,9 +1,0 @@
-{
-  "status": "local_prepublication_file_not_an_archive_deposit",
-  "date": "2026-11-26",
-  "file": "ZANATI_CASE_STUDY_PREPUBLICATION_R3_20261126.pdf",
-  "sha256": "add65970e8a9c1f7d18662a0cfdbb49f753e0fb861ed6a4b6cf604c51f28d548",
-  "bytes": 136270,
-  "pages": 26,
-  "source_archive_hash_location": "Separate FILE_MANIFEST_20261126.json supplied beside the downloads; a ZIP cannot contain its own final checksum."
-}
